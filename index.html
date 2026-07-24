@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FluxBreath">
+  <meta name="theme-color" content="#1a1020">
+  <meta name="description" content="A minimal, ambient breathing companion">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="src/css/app.css">
+  <title>FluxBreath</title>
+</head>
+<body>
+  <div id="app" class="app" data-theme="ember">
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <header class="top-bar">
+      <nav class="mode-selector" role="tablist" aria-label="Breathing mode">
+        <button class="mode-pill active" data-mode="box" role="tab" aria-selected="true">Box</button>
+        <button class="mode-pill" data-mode="478" role="tab" aria-selected="false">4‑7‑8</button>
+        <button class="mode-pill" data-mode="resonant" role="tab" aria-selected="false">Resonant</button>
+        <button class="mode-pill" data-mode="custom" role="tab" aria-selected="false">Custom</button>
+      </nav>
+      <div class="session-timer" aria-live="polite" aria-label="Session time">
+        <span id="session-time">0:00</span>
+      </div>
+    </header>
+
+    <main class="breathing-stage">
+      <div class="circle-container">
+        <div class="breathing-circle idle" id="breathing-circle">
+          <div class="circle-glow" aria-hidden="true"></div>
+          <div class="circle-ring" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="cue-text" id="cue-text" aria-live="assertive" aria-atomic="true">Ready</div>
+      <div class="breath-counter" id="breath-counter" aria-label="Breath count">
+        <span id="breath-count">0</span> breaths
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <button class="control-btn" id="reset-btn" aria-label="Reset session" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <path d="M17.65 6.35A7.96 7.96 0 0012 4C7.58 4 4.01 7.58 4.01 12S7.58 20 12 20c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="control-btn primary" id="start-btn" aria-label="Start breathing session">
+        <svg class="icon-play" viewBox="0 0 24 24" width="28" height="28">
+          <polygon points="7,4 20,12 7,20" fill="currentColor"/>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" width="28" height="28" hidden>
+          <rect x="5" y="4" width="4" height="16" rx="1" fill="currentColor"/>
+          <rect x="15" y="4" width="4" height="16" rx="1" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="control-btn" id="settings-btn" aria-label="Open settings">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+          <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </footer>
+
+    <div class="settings-overlay" id="settings-overlay" aria-hidden="true">
+      <div class="settings-panel" id="settings-panel" role="dialog" aria-label="Settings">
+        <div class="settings-header">
+          <h2>Settings</h2>
+          <button class="close-btn" id="close-settings" aria-label="Close settings">&times;</button>
+        </div>
+        <div class="settings-body">
+
+          <section class="settings-section">
+            <h3>Theme</h3>
+            <div class="theme-selector">
+              <button class="theme-btn" data-theme="calm" aria-label="Calm theme">
+                <span class="theme-swatch calm-swatch"></span>Calm
+              </button>
+              <button class="theme-btn" data-theme="focus" aria-label="Focus theme">
+                <span class="theme-swatch focus-swatch"></span>Focus
+              </button>
+              <button class="theme-btn" data-theme="sleep" aria-label="Sleep theme">
+                <span class="theme-swatch sleep-swatch"></span>Sleep
+              </button>
+              <button class="theme-btn active" data-theme="ember" aria-label="Sunset Ember theme">
+                <span class="theme-swatch ember-swatch"></span>Ember
+              </button>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <h3>Sound</h3>
+            <div class="sound-controls">
+              <label class="toggle-label">
+                <input type="checkbox" id="sound-toggle" checked>
+                <span class="toggle-switch"></span>
+                Enable sound
+              </label>
+              <div class="volume-control">
+                <label for="volume-slider">Volume</label>
+                <input type="range" id="volume-slider" min="0" max="100" value="15" class="volume-slider">
+                <span id="volume-value">15%</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section" id="custom-section">
+            <h3>Custom Pattern</h3>
+            <div class="preset-controls">
+              <select id="preset-select" aria-label="Load preset">
+                <option value="">— Load Preset —</option>
+              </select>
+              <button class="small-btn" id="delete-preset-btn" aria-label="Delete selected preset">&#128465;</button>
+            </div>
+            <div id="phase-list" class="phase-list"></div>
+            <button class="small-btn add-phase-btn" id="add-phase-btn">+ Add Phase</button>
+            <div class="save-preset">
+              <input type="text" id="preset-name" placeholder="Preset name" maxlength="30" aria-label="Preset name">
+              <button class="small-btn" id="save-preset-btn">Save</button>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <h3>Display</h3>
+            <label class="toggle-label">
+              <input type="checkbox" id="wake-lock-toggle" checked>
+              <span class="toggle-switch"></span>
+              Keep screen on during session
+            </label>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>
