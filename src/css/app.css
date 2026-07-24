@@ -114,18 +114,22 @@
 
 *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
 
-html, body {
+html {
   height: 100%;
-  overflow: hidden;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-text-size-adjust: 100%;
+  background: var(--grad-end);              /* fallback fills area behind safe-area */
 }
 
 body {
+  min-height: 100%;
+  min-height: 100dvh;                       /* dynamic viewport – covers home indicator */
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
   color: var(--text-primary);
   background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
   background-size: 200% 200%;
+  background-attachment: fixed;
   animation: bg-drift 25s ease-in-out infinite;
   user-select: none;
   -webkit-user-select: none;
