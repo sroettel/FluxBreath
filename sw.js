@@ -1,4 +1,4 @@
-const CACHE = 'fluxbreath-v4';
+const CACHE = 'fluxbreath-v5';
 
 const SHELL = [
   './',
