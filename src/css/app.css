@@ -44,9 +44,9 @@
   /* Default theme – Sunset Ember */
   --grad-start: #ffb088;
   --grad-end: #5c2d82;
-  --circle-fill: rgba(255,176,136,0.15);
-  --circle-stroke: rgba(255,190,150,0.5);
-  --glow-color: rgba(255,150,90,0.35);
+  --circle-fill: rgba(255,176,136,0.35);
+  --circle-stroke: rgba(255,210,175,0.85);
+  --glow-color: rgba(255,150,90,0.55);
   --accent: #ffb088;
 
   --text-primary: #fff;
@@ -78,33 +78,33 @@
 [data-theme="calm"] {
   --grad-start: #a8d8ea;
   --grad-end: #b8a9e8;
-  --circle-fill: rgba(168,216,234,0.15);
-  --circle-stroke: rgba(180,220,245,0.5);
-  --glow-color: rgba(160,200,230,0.35);
+  --circle-fill: rgba(168,216,234,0.35);
+  --circle-stroke: rgba(200,235,255,0.85);
+  --glow-color: rgba(160,210,240,0.55);
   --accent: #a8d8ea;
 }
 [data-theme="focus"] {
   --grad-start: #2dd4bf;
   --grad-end: #152240;
-  --circle-fill: rgba(45,212,191,0.12);
-  --circle-stroke: rgba(60,200,180,0.45);
-  --glow-color: rgba(45,212,191,0.30);
+  --circle-fill: rgba(45,212,191,0.30);
+  --circle-stroke: rgba(80,230,210,0.85);
+  --glow-color: rgba(45,212,191,0.50);
   --accent: #2dd4bf;
 }
 [data-theme="sleep"] {
   --grad-start: #ffc3a0;
   --grad-end: #3d1f5c;
-  --circle-fill: rgba(255,195,160,0.12);
-  --circle-stroke: rgba(200,160,220,0.40);
-  --glow-color: rgba(180,130,200,0.30);
+  --circle-fill: rgba(255,195,160,0.30);
+  --circle-stroke: rgba(220,180,240,0.80);
+  --glow-color: rgba(200,150,230,0.50);
   --accent: #d4a0c8;
 }
 [data-theme="ember"] {
   --grad-start: #ffb088;
   --grad-end: #5c2d82;
-  --circle-fill: rgba(255,176,136,0.15);
-  --circle-stroke: rgba(255,190,150,0.5);
-  --glow-color: rgba(255,150,90,0.35);
+  --circle-fill: rgba(255,176,136,0.35);
+  --circle-stroke: rgba(255,210,175,0.85);
+  --glow-color: rgba(255,150,90,0.55);
   --accent: #ffb088;
 }
 
@@ -256,10 +256,11 @@ body {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at center, var(--circle-fill) 0%, transparent 72%);
-  border: 1.5px solid var(--circle-stroke);
-  box-shadow: inset 0 0 40px var(--circle-fill),
-              0 0 60px var(--glow-color);
+  background: radial-gradient(circle at center, var(--circle-fill) 0%, transparent 75%);
+  border: 2.5px solid var(--circle-stroke);
+  box-shadow: inset 0 0 50px var(--circle-fill),
+              0 0 80px var(--glow-color),
+              0 0 120px var(--glow-color);
   transition: box-shadow .8s ease, border-color .8s ease;
 }
 
@@ -268,7 +269,7 @@ body {
   inset: -30%;
   border-radius: 50%;
   background: radial-gradient(circle, var(--glow-color) 0%, transparent 68%);
-  opacity: .5;
+  opacity: .75;
   transition: opacity .6s ease;
 }
 
