@@ -1,0 +1,24 @@
+{
+  "name": "fluxbreath",
+  "version": "1.0.0",
+  "description": "A minimal, ambient breathing companion built as a **Progressive Web App**. Installs on your iPhone home screen and behaves like a native app — no App Store required.",
+  "main": "sw.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sroettel/FluxBreath.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sroettel/FluxBreath/issues"
+  },
+  "homepage": "https://github.com/sroettel/FluxBreath#readme",
+  "devDependencies": {
+    "sharp": "^0.35.3"
+  }
+}

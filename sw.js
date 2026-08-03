@@ -1,4 +1,4 @@
-const CACHE = 'fluxbreath-v5';
+const CACHE = 'fluxbreath-v6';
 
 const SHELL = [
   './',
@@ -10,8 +10,11 @@ const SHELL = [
   './src/js/animations.js',
   './src/js/audio.js',
   './src/js/settings.js',
-  './icons/icon-192.svg',
-  './icons/icon-512.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-180.png',
+  './icons/icon-32.png',
+  './icons/icon-16.png',
 ];
 
 self.addEventListener('install', (e) => {
