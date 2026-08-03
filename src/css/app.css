@@ -573,6 +573,65 @@ body {
 
 .add-phase-btn { align-self: flex-start; }
 
+/* ---- Help Cards ---- */
+
+.help-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.help-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.help-card summary {
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.help-card summary::-webkit-details-marker { display: none; }
+
+.help-card summary::after {
+  content: '\25B8';
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: transform .2s;
+}
+
+.help-card[open] summary::after {
+  transform: rotate(90deg);
+}
+
+.help-timing {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(255,255,255,.08);
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: auto;
+  margin-right: 10px;
+}
+
+.help-card p {
+  padding: 0 14px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
 .save-preset {
   display: flex;
   gap: 8px;
